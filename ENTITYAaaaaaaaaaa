@@ -1,0 +1,37 @@
+-- Door Changer Floor 2 And Sound
+--Use only the backdoor hotel mines and outdoors dont use the archive and the stairwell
+coroutine.wrap(function()
+    while true do
+        wait(0.0005)
+    end
+end)()
+
+game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+
+--Loading script thing ye
+wait(0.05)
+loadstring(game:HttpGet("https://raw.githubusercontent.com/mahdpaki-ui/EntityModelCostume/refs/heads/main/Idkloadingngngngngnngngngn"))()
+
+pcall(function()
+end)
+
+
+-- ===== DELAY SPEED SETTINGS =====
+-- The timer speed multiplier. Higher = faster spawns.
+-- With SPEED_MULTIPLIER = 3, a random delay of up to 200s becomes up to 40s.
+local SPEED_MULTIPLIER = 3
+
+local entityList = {
+	{url = "https://raw.githubusercontent.com/mahdpaki-ui/EntityModelCostume/refs/heads/main/SHUTDOWNTHEGAE", delay = (math.random(200) / SPEED_MULTIPLIER)},
+}
+
+for _, entity in ipairs(entityList) do
+    coroutine.wrap(function()
+        while true do
+            wait(entity.delay)
+            pcall(function()
+                loadstring(game:HttpGet(entity.url))()
+            end)
+        end
+    end)()
+end
